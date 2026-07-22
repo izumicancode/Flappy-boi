@@ -46,7 +46,7 @@ export default function Leaderboard({ refreshKey }: Props) {
   const medals = ['🥇', '🥈', '🥉'];
 
   return (
-    <div className="w-full">
+    <div className="w-full max-h-[70vh] overflow-hidden">
       <div className="flex items-center justify-between mb-3">
         <div className="flex items-center gap-2">
           <Trophy className="w-5 h-5 text-amber-500" />
@@ -78,14 +78,15 @@ export default function Leaderboard({ refreshKey }: Props) {
           No scores yet. Be the first!
         </p>
       ) : (
-        <ol className="space-y-1.5">
-          {scores.map((s, i) => (
-            <li
-              key={s.id}
-              className={`flex items-center justify-between rounded-lg px-3 py-2 text-sm ${
-                i < 3 ? 'bg-amber-50 border border-amber-100' : 'bg-slate-50'
-              }`}
-            >
+        <div className="overflow-y-auto max-h-[55vh] pr-1">
+          <ol className="space-y-1.5">
+            {scores.map((s, i) => (
+              <li
+                key={s.id}
+                className={`flex items-center justify-between rounded-lg px-3 py-2 text-sm ${
+                  i < 3 ? 'bg-amber-50 border border-amber-100' : 'bg-slate-50'
+                }`}
+              >
               <span className="flex items-center gap-2.5 min-w-0">
                 <span className="w-6 text-center font-bold text-slate-400">
                   {i < 3 ? medals[i] : i + 1}
