@@ -36,6 +36,7 @@ export default function Leaderboard({ refreshKey }: Props) {
     } else {
       setScores(data ?? []);
     }
+
     setLoading(false);
   };
 
@@ -46,61 +47,77 @@ export default function Leaderboard({ refreshKey }: Props) {
   const medals = ['🥇', '🥈', '🥉'];
 
   return (
-    <div className="w-full max-h-[72vh] overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm sm:max-h-[78vh]">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between mb-3">
+    <div className="flex h-[75vh] w-full flex-col rounded-3xl border border-slate-200 bg-white shadow-sm sm:h-[80vh]">
+      {/* Header */}
+      <div className="flex items-center justify-between border-b border-slate-100 p-4">
         <div className="flex items-center gap-2">
-          <Trophy className="w-5 h-5 text-amber-500" />
-          <h2 className="text-base font-bold text-slate-800">Top Scores</h2>
+          <Trophy className="h-5 w-5 text-amber-500" />
+          <h2 className="text-lg font-bold text-slate-800">Top Scores</h2>
         </div>
+
         <button
           onClick={load}
           disabled={loading}
-          className="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 transition-colors text-slate-500"
+          className="rounded-lg bg-slate-100 p-2 text-slate-500 transition hover:bg-slate-200 disabled:opacity-50"
           aria-label="Refresh leaderboard"
         >
-          <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
+          <RefreshCw
+            className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`}
+          />
         </button>
       </div>
 
-      {!isSupabaseConfigured && !loading ? (
-        <p className="text-center py-6 text-amber-600 text-sm">
-          Connect your Supabase project by adding your URL and anon key to the app&apos;s .env file.
-        </p>
-      ) : loading && scores.length === 0 ? (
-        <div className="flex items-center justify-center py-8 text-slate-400">
-          <Loader2 className="w-5 h-5 animate-spin mr-2" />
-          Loading...
-        </div>
-      ) : error ? (
-        <p className="text-center py-6 text-red-500 text-sm">{error}</p>
-      ) : scores.length === 0 ? (
-        <p className="text-center py-6 text-slate-400 text-sm">
-          No scores yet. Be the first!
-        </p>
-      ) : (
-        <div className="flex h-full min-h-0 flex-col px-1 pb-1">
-          <div className="flex-1 min-h-0 overflow-y-auto rounded-3xl border border-slate-100 bg-slate-50/80 p-1">
-            <ol className="space-y-1.5">
+      {/* Body */}
+      <div className="flex-1 min-h-0 p-4">
+        {!isSupabaseConfigured && !loading ? (
+          <div className="flex h-full items-center justify-center text-center text-sm text-amber-600">
+            Connect your Supabase project by adding your URL and anon key to
+            your <code>.env</code> file.
+          </div>
+        ) : loading && scores.length === 0 ? (
+          <div className="flex h-full items-center justify-center text-slate-400">
+            <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+            Loading...
+          </div>
+        ) : error ? (
+          <div className="flex h-full items-center justify-center text-center text-sm text-red-500">
+            {error}
+          </div>
+        ) : scores.length === 0 ? (
+          <div className="flex h-full items-center justify-center text-center text-sm text-slate-400">
+            No scores yet. Be the first!
+          </div>
+        ) : (
+          <div className="h-full overflow-y-auto overscroll-contain rounded-2xl border border-slate-100 bg-slate-50 p-2 touch-pan-y">
+            <ol className="space-y-2">
               {scores.map((s, i) => (
                 <li
                   key={s.id}
-                  className={`flex items-center justify-between rounded-lg bg-white px-3 py-2 text-sm ${
-                    i < 3 ? 'bg-amber-50 border border-amber-100' : 'bg-slate-50'
+                  className={`flex items-center justify-between rounded-xl px-4 py-3 transition ${
+                    i < 3
+                      ? 'border border-amber-100 bg-amber-50'
+                      : 'bg-white'
                   }`}
                 >
-                  <span className="flex items-center gap-2.5 min-w-0">
-                    <span className="w-6 text-center font-bold text-slate-400">
+                  <div className="flex min-w-0 items-center gap-3">
+                    <span className="w-7 text-center font-bold text-slate-500">
                       {i < 3 ? medals[i] : i + 1}
                     </span>
-                    <span className="truncate text-slate-700 font-medium">{s.player}</span>
+
+                    <span className="truncate font-medium text-slate-700">
+                      {s.player}
+                    </span>
+                  </div>
+
+                  <span className="tabular-nums font-bold text-amber-600">
+                    {s.score}
                   </span>
-                  <span className="font-bold text-amber-600 tabular-nums">{s.score}</span>
                 </li>
               ))}
             </ol>
           </div>
-        </div>
-      )}
+        )}
+      </div>
     </div>
   );
 }
