@@ -29,8 +29,7 @@ export default function Leaderboard({ refreshKey }: Props) {
     const { data, error } = await supabase
       .from('scores')
       .select('id, player, score, created_at')
-      .order('score', { ascending: false })
-      .limit(10);
+      .order('score', { ascending: false });
 
     if (error) {
       setError('Could not load leaderboard');
